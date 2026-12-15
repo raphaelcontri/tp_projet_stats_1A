@@ -34,7 +34,6 @@ source("../src/03_nettoyage.R")
   body
 )
 ```
-
 ## Introduction {.unnumbered}
 
 Chaque semaine, des millions de Français tentent leur chance au Loto, malgré une probabilité infime de décrocher le jackpot :
@@ -65,4 +64,3 @@ loto |>
   ) +
   theme_minimal()
 ```
-

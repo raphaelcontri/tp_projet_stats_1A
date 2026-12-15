@@ -1,0 +1,69 @@
+---
+title: "Analyse statistique du Loto"
+subtitle: "Projet Statistique de 1ère année - Équipe 8 (2026-2027)"
+author:
+  - "Jean-Guy Badiane"
+  - "Serena Williams"
+  - "François Pignon"
+  - "Anne Hathaway"
+institute: "ENSAI — Encadrant : Philippe Lucas"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+    logo: img/image.png
+    footer: "Projet Statistique 1A — Équipe 8"
+    embed-resources: true
+execute:
+  message: false
+  echo: false
+  warning: false
+---
+
+```{r}
+#| label: librairies-and-load
+
+source("../src/01_initialisation.R")
+source("../src/02_import.R")
+source("../src/03_nettoyage.R")
+```
+
+# Introduction
+
+## Le paradoxe du Loto
+
+Chaque semaine, des millions de Français jouent malgré une probabilité infime de décrocher le jackpot :
+
+$$P(\text{jackpot}) = \frac{1}{\binom{49}{5}\times 10} \approx \frac{1}{19\,068\,840}$$
+
+- **Espérance financière négative**
+- **Prospect Theory** (Kahneman & Tversky) : surestimation subjective des événements très peu probables
+- Dimension ludique et émotionnelle du jeu
+
+# Analyse exploratoire
+
+## Distribution des gains au rang 1
+
+```{r}
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 5
+
+loto |>
+  ggplot(aes(x = rapport_du_rang1)) +
+  geom_histogram(
+    bins = 20,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  scale_x_continuous(
+    labels = scales::label_number(big.mark = " ", decimal.mark = ",")
+  ) +
+  labs(
+    title = "Distribution des gains au rang 1",
+    x = "Gain au rang 1 (€)",
+    y = "Nombre de tirages"
+  ) +
+  theme_minimal(base_size = 14)
+```
